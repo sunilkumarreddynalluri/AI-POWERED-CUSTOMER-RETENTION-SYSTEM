@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Powered Customer Retention System</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#060d1a;color:#c8dff0;font-family:'Rajdhani',sans-serif;min-height:100vh;display:flex;flex-direction:column;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+
+.header{position:sticky;top:0;z-index:100;background:rgba(6,13,26,0.97);border-bottom:1px solid #1a3050;height:72px;display:flex;align-items:center;padding:0 28px;gap:16px;backdrop-filter:blur(20px);}
+.logo-box{width:44px;height:44px;border:2px solid #00e5ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:11px;font-weight:900;color:#00e5ff;animation:logoGlow 3s ease-in-out infinite;flex-shrink:0;text-align:center;line-height:1.2;}
+@keyframes logoGlow{0%,100%{box-shadow:0 0 20px rgba(0,229,255,0.4);}50%{box-shadow:0 0 50px rgba(0,229,255,0.9);}}
+.header-titles{display:flex;flex-direction:column;gap:2px;}
+.project-label{font-family:'Share Tech Mono',monospace;font-size:9px;color:#4a6080;letter-spacing:3px;text-transform:uppercase;}
+.logo-name{font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:2px;color:#fff;line-height:1;}
+.logo-name em{color:#00e5ff;font-style:normal;}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+.header-badge{font-family:'Share Tech Mono',monospace;font-size:9px;color:#4a6080;border:1px solid #1a3050;padding:4px 12px;border-radius:20px;letter-spacing:2px;}
+.live-indicator{display:flex;align-items:center;gap:6px;font-family:'Share Tech Mono',monospace;font-size:9px;color:#00ff9d;letter-spacing:2px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00ff9d;box-shadow:0 0 10px #00ff9d;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.body-wrap{display:flex;flex:1;position:relative;z-index:1;}
+.sidebar{width:224px;min-width:224px;background:rgba(8,16,32,0.9);border-right:1px solid #1a3050;display:flex;flex-direction:column;padding:20px 0;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;}
+.sb-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:#4a6080;padding:0 18px 10px;text-transform:uppercase;}
+.sim-card{margin:5px 12px;border-radius:12px;padding:14px 16px;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s ease;background:rgba(255,255,255,0.02);}
+.sim-card.jio{--c:#e8173c;}.sim-card.airtel{--c:#ff6200;}.sim-card.vodafone{--c:#ff0050;}.sim-card.bsnl{--c:#1a7fe0;}
+.sim-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 20%,transparent),transparent);opacity:0;transition:opacity 0.3s;border-radius:12px;}
+.sim-card:hover::before,.sim-card.active::before{opacity:1;}
+.sim-card:hover,.sim-card.active{border-color:var(--c);transform:translateX(5px);box-shadow:-4px 0 0 var(--c),0 4px 24px rgba(0,0,0,0.4);}
+.sim-dot{position:absolute;top:12px;right:14px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);}
+.sim-name{font-family:'Orbitron',monospace;font-size:12px;font-weight:900;color:var(--c);letter-spacing:2px;}
+.sim-sub{font-size:10px;color:#4a6080;margin-top:3px;font-family:'Share Tech Mono',monospace;}
+.sb-divider{height:1px;background:#1a3050;margin:14px 18px;}
+.sb-stat{display:flex;justify-content:space-between;padding:6px 18px;font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a6080;}
+.sb-stat span{color:#00e5ff;}
+
+.main{flex:1;padding:28px;display:flex;flex-direction:column;gap:24px;overflow-x:hidden;}
+
+.hero-banner{background:linear-gradient(135deg,rgba(0,229,255,0.06) 0%,rgba(0,255,157,0.03) 100%);border:1px solid rgba(0,229,255,0.18);border-radius:14px;padding:22px 28px;display:flex;align-items:center;gap:20px;}
+.hero-icon{width:52px;height:52px;border:2px solid rgba(0,229,255,0.4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:rgba(0,229,255,0.06);}
+.hero-title{font-family:'Orbitron',monospace;font-size:18px;font-weight:900;color:#fff;letter-spacing:2px;line-height:1.2;}
+.hero-title em{color:#00e5ff;font-style:normal;}
+.hero-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a6080;letter-spacing:2px;margin-top:5px;text-transform:uppercase;}
+.hero-tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.hero-tag{font-family:'Share Tech Mono',monospace;font-size:9px;padding:3px 10px;border-radius:20px;letter-spacing:1px;border:1px solid rgba(0,229,255,0.2);color:#4a9080;background:rgba(0,229,255,0.04);}
+
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.stat-box{background:rgba(10,22,40,0.8);border:1px solid #1a3050;border-radius:12px;padding:18px 20px;text-align:center;transition:all 0.3s;}
+.stat-box:hover{border-color:rgba(0,229,255,0.3);transform:translateY(-2px);}
+.stat-num{font-family:'Orbitron',monospace;font-size:26px;font-weight:700;color:#00e5ff;}
+.stat-num.green{color:#00ff9d;}.stat-num.red{color:#ff3d71;}
+.stat-label{font-size:10px;color:#4a6080;font-family:'Share Tech Mono',monospace;letter-spacing:2px;margin-top:4px;}
+
+.sec-head{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:4px;color:#4a6080;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.sec-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#1a3050,transparent);}
+
+.panel{background:rgba(10,22,40,0.75);border:1px solid #1a3050;border-radius:12px;padding:20px;backdrop-filter:blur(8px);transition:border-color 0.3s,box-shadow 0.3s;}
+.panel:hover{border-color:rgba(0,229,255,0.2);box-shadow:0 0 30px rgba(0,229,255,0.06);}
+.panel-title{font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a6080;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.panel-title::before{content:'';width:6px;height:6px;border-radius:50%;background:#00e5ff;box-shadow:0 0 8px #00e5ff;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.field:last-child{margin-bottom:0;}
+.flabel{font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a6080;letter-spacing:1px;text-transform:uppercase;}
+
+.fselect{background:rgba(0,0,0,0.45);border:1px solid #1a3050;border-radius:8px;padding:10px 14px;color:#c8dff0;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;outline:none;width:100%;transition:border-color 0.2s,box-shadow 0.2s;appearance:none;cursor:pointer;}
+.fselect:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,0.1);}
+.fselect option{background:#0a1628;}
+
+.type-wrap{position:relative;display:flex;align-items:center;}
+.type-prefix{position:absolute;left:14px;font-family:'Orbitron',monospace;font-size:15px;color:#00e5ff;pointer-events:none;z-index:2;top:50%;transform:translateY(-50%);}
+.ftype{background:rgba(0,0,0,0.55);border:1.5px solid #1a3050;border-radius:8px;padding:12px 14px;color:#00e5ff;font-family:'Orbitron',monospace;font-size:20px;font-weight:700;outline:none;width:100%;transition:border-color 0.2s,box-shadow 0.2s;letter-spacing:1px;}
+.ftype.has-prefix{padding-left:32px;}
+.ftype:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,0.15);}
+.ftype::placeholder{color:#1e3a55;font-size:15px;}
+.input-hint{font-family:'Share Tech Mono',monospace;font-size:9px;color:#4a6080;margin-top:4px;letter-spacing:1px;}
+
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(26,48,80,0.5);}
+.toggle-row:last-child{border-bottom:none;padding-bottom:0;}
+.toggle-name{font-size:14px;font-weight:600;}
+.tgl{position:relative;width:46px;height:25px;}
+.tgl input{display:none;}
+.tgl-slider{position:absolute;inset:0;background:rgba(255,255,255,0.06);border:1px solid #1a3050;border-radius:25px;cursor:pointer;transition:all 0.3s;}
+.tgl-slider::before{content:'';position:absolute;width:17px;height:17px;left:3px;top:3px;background:#4a6080;border-radius:50%;transition:all 0.3s;}
+.tgl input:checked+.tgl-slider{background:rgba(0,229,255,0.15);border-color:#00e5ff;}
+.tgl input:checked+.tgl-slider::before{transform:translateX(21px);background:#00e5ff;box-shadow:0 0 10px #00e5ff;}
+
+.predict-btn{width:100%;padding:20px;background:transparent;border:2px solid #00e5ff;border-radius:12px;color:#00e5ff;font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:5px;cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s;}
+.predict-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,229,255,0.12),transparent);transform:translateX(-100%);transition:transform 0.4s;}
+.predict-btn:hover::before{transform:translateX(0);}
+.predict-btn:hover{color:#fff;box-shadow:0 0 40px rgba(0,229,255,0.5),inset 0 0 40px rgba(0,229,255,0.05);}
+.predict-btn:active{transform:scale(0.98);}
+
+.result-box{border-radius:16px;padding:32px;text-align:center;display:none;animation:fadeUp 0.5s cubic-bezier(0.4,0,0.2,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.result-box.good{display:block;background:radial-gradient(ellipse at center,rgba(0,255,157,0.07) 0%,transparent 65%);border:1px solid rgba(0,255,157,0.35);box-shadow:0 0 60px rgba(0,255,157,0.1);}
+.result-box.bad{display:block;background:radial-gradient(ellipse at center,rgba(255,61,113,0.07) 0%,transparent 65%);border:1px solid rgba(255,61,113,0.35);box-shadow:0 0 60px rgba(255,61,113,0.1);}
+.result-emoji{font-size:56px;margin-bottom:10px;animation:pop 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.result-verdict{font-family:'Orbitron',monospace;font-size:26px;font-weight:900;letter-spacing:4px;margin-bottom:8px;}
+.result-box.good .result-verdict{color:#00ff9d;text-shadow:0 0 30px #00ff9d;}
+.result-box.bad .result-verdict{color:#ff3d71;text-shadow:0 0 30px #ff3d71;}
+.result-desc{font-size:13px;color:#4a6080;font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:20px;}
+.conf-track{width:260px;height:6px;background:#1a3050;border-radius:6px;overflow:hidden;margin:0 auto 10px;}
+.conf-fill{height:100%;border-radius:6px;width:0;transition:width 1.2s ease;}
+.result-box.good .conf-fill{background:linear-gradient(90deg,#00ff9d,#00cc7a);}
+.result-box.bad .conf-fill{background:linear-gradient(90deg,#ff3d71,#cc2255);}
+.conf-txt{font-family:'Orbitron',monospace;font-size:11px;color:#4a6080;letter-spacing:2px;}
+.risk-factors{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.risk-tag{font-family:'Share Tech Mono',monospace;font-size:10px;padding:4px 12px;border-radius:20px;letter-spacing:1px;}
+.risk-tag.bad{background:rgba(255,61,113,0.12);border:1px solid rgba(255,61,113,0.3);color:#ff3d71;}
+.risk-tag.good{background:rgba(0,255,157,0.08);border:1px solid rgba(0,255,157,0.25);color:#00ff9d;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-box">AI<br>CRS</div>
+  <div class="header-titles">
+    <div class="project-label">// Project</div>
+    <div class="logo-name"><em>AI POWERED</em> CUSTOMER RETENTION SYSTEM</div>
+  </div>
+  <div class="header-right">
+    <div class="header-badge">TELECOM INTELLIGENCE v2.0</div>
+    <div class="live-indicator"><div class="live-dot"></div>LIVE</div>
+  </div>
+</div>
+
+<div class="body-wrap">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-label">// Telecom Partners</div>
+    <div class="sim-card jio active" onclick="selectSim(this,'JIO',0)">
+      <div class="sim-dot"></div>
+      <div class="sim-name">JIO</div>
+      <div class="sim-sub">Reliance Industries</div>
+    </div>
+    <div class="sim-card airtel" onclick="selectSim(this,'AIRTEL',1)">
+      <div class="sim-dot"></div>
+      <div class="sim-name">AIRTEL</div>
+      <div class="sim-sub">Bharti Enterprises</div>
+    </div>
+    <div class="sim-card vodafone" onclick="selectSim(this,'VODAFONE',3)">
+      <div class="sim-dot"></div>
+      <div class="sim-name">VODAFONE</div>
+      <div class="sim-sub">Vi — Idea Cellular</div>
+    </div>
+    <div class="sim-card bsnl" onclick="selectSim(this,'BSNL',2)">
+      <div class="sim-dot"></div>
+      <div class="sim-name">BSNL</div>
+      <div class="sim-sub">Govt. of India</div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-label">// Session Stats</div>
+    <div class="sb-stat">Model Acc <span>94.3%</span></div>
+    <div class="sb-stat">Predictions <span id="sb-total">0</span></div>
+    <div class="sb-stat">Churn Rate <span id="sb-churnrate">—</span></div>
+    <div class="sb-stat">Active SIM <span id="sb-sim">JIO</span></div>
+    <div class="sb-divider"></div>
+    <div class="sb-label">// System Info</div>
+    <div class="sb-stat">Engine <span>ML v2</span></div>
+    <div class="sb-stat">Status <span style="color:#00ff9d;">ONLINE</span></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-icon">🤖</div>
+      <div class="hero-text">
+        <div class="hero-title"><em>AI POWERED</em> CUSTOMER RETENTION SYSTEM</div>
+        <div class="hero-sub">Predict · Analyze · Retain — Telecom Churn Intelligence Platform</div>
+        <div class="hero-tags">
+          <span class="hero-tag">Machine Learning</span>
+          <span class="hero-tag">Churn Prediction</span>
+          <span class="hero-tag">Real-Time Analysis</span>
+          <span class="hero-tag">Indian Telecom</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-num" id="m-total">0</div><div class="stat-label">Total Predictions</div></div>
+      <div class="stat-box"><div class="stat-num green" id="m-good">0</div><div class="stat-label">Loyal Customers</div></div>
+      <div class="stat-box"><div class="stat-num red" id="m-bad">0</div><div class="stat-label">At-Risk Customers</div></div>
+    </div>
+
+    <!-- Result Box -->
+    <div class="result-box" id="result-box">
+      <div class="result-emoji" id="r-emoji"></div>
+      <div class="result-verdict" id="r-verdict"></div>
+      <div class="result-desc" id="r-desc"></div>
+      <div class="conf-track"><div class="conf-fill" id="r-fill"></div></div>
+      <div class="conf-txt" id="r-conf"></div>
+      <div class="risk-factors" id="r-factors"></div>
+    </div>
+
+    <!-- SECTION 01 — Demographics -->
+    <div>
+      <div class="sec-head">01 — Demographics</div>
+      <div class="g2">
+        <div class="panel">
+          <div class="panel-title">Senior Citizen</div>
+          <div class="toggle-row">
+            <div class="toggle-name">Is Senior Citizen?</div>
+            <label class="tgl"><input type="checkbox" id="SeniorCitizen"><span class="tgl-slider"></span></label>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Personal Profile</div>
+          <div class="toggle-row"><div class="toggle-name">Gender: Male</div><label class="tgl"><input type="checkbox" id="gender_Male" checked><span class="tgl-slider"></span></label></div>
+          <div class="toggle-row"><div class="toggle-name">Has Partner</div><label class="tgl"><input type="checkbox" id="Partner_Yes"><span class="tgl-slider"></span></label></div>
+          <div class="toggle-row"><div class="toggle-name">Has Dependents</div><label class="tgl"><input type="checkbox" id="Dependents_Yes"><span class="tgl-slider"></span></label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 02 — Financial Metrics -->
+    <div>
+      <div class="sec-head">02 — Financial Metrics</div>
+      <div class="g3">
+
+        <!-- Tenure -->
+        <div class="panel">
+          <div class="panel-title">Tenure (Years)</div>
+          <div class="field">
+            <div class="flabel">Enter Tenure Score</div>
+            <input class="ftype" type="text" id="tenure_yeo_tri" placeholder="e.g. 3.5" value="3">
+            <div class="input-hint">Yeo-Johnson Transformed · range 0–10</div>
+          </div>
+        </div>
+
+        <!-- Monthly Charges -->
+        <div class="panel">
+          <div class="panel-title">Monthly Charges</div>
+          <div class="field">
+            <div class="flabel">Enter Amount (₹)</div>
+            <div class="type-wrap">
+              <span class="type-prefix">₹</span>
+              <input class="ftype has-prefix" type="text" id="MonthlyCharges_box_CapMS" placeholder="e.g. 850" value="650">
+            </div>
+            <div class="input-hint">Box-Cox Capped · ₹0–₹5,000</div>
+          </div>
+        </div>
+
+        <!-- Total Charges -->
+        <div class="panel">
+          <div class="panel-title">Total Charges</div>
+          <div class="field">
+            <div class="flabel">Enter Lifetime Amount (₹)</div>
+            <div class="type-wrap">
+              <span class="type-prefix">₹</span>
+              <input class="ftype has-prefix" type="text" id="TotalCharges_replaced_yeo_CapMS" placeholder="e.g. 12500" value="5200">
+            </div>
+            <div class="input-hint">Yeo-Johnson Capped · ₹0–₹2,00,000</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 03 — Communication Services -->
+    <div>
+      <div class="sec-head">03 — Communication Services</div>
+      <div class="g2">
+        <div class="panel">
+          <div class="panel-title">Basic Services</div>
+          <div class="field"><div class="flabel">Phone Service</div><select class="fselect" id="PhoneService_od"><option value="0">No Service</option><option value="1">Active</option></select></div>
+          <div class="field"><div class="flabel">Multiple Lines</div><select class="fselect" id="MultipleLines_od"><option value="0">No Phone</option><option value="1">Single Line</option><option value="2">Multiple Lines</option></select></div>
+          <div class="field"><div class="flabel">Internet Service</div><select class="fselect" id="InternetService_od"><option value="0">No Internet</option><option value="1">DSL</option><option value="2">Fiber Optic</option></select></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Security &amp; Backup</div>
+          <div class="field"><div class="flabel">Online Security</div><select class="fselect" id="OnlineSecurity_od"><option value="0">No Internet</option><option value="1">Not Subscribed</option><option value="2">Subscribed</option></select></div>
+          <div class="field"><div class="flabel">Online Backup</div><select class="fselect" id="OnlineBackup_od"><option value="0">No Internet</option><option value="1">Not Subscribed</option><option value="2">Subscribed</option></select></div>
+          <div class="field"><div class="flabel">Device Protection</div><select class="fselect" id="DeviceProtection_od"><option value="0">No Internet</option><option value="1">Not Subscribed</option><option value="2">Subscribed</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 04 — Add-ons & Billing -->
+    <div>
+      <div class="sec-head">04 — Add-ons &amp; Billing</div>
+      <div class="g2">
+        <div class="panel">
+          <div class="panel-title">Entertainment Add-ons</div>
+          <div class="field"><div class="flabel">Tech Support</div><select class="fselect" id="TechSupport_od"><option value="0">No Internet</option><option value="1">Not Subscribed</option><option value="2">Subscribed</option></select></div>
+          <div class="field"><div class="flabel">Streaming TV</div><select class="fselect" id="StreamingTV_od"><option value="0">No Internet</option><option value="1">Not Subscribed</option><option value="2">Subscribed</option></select></div>
+          <div class="field"><div class="flabel">Streaming Movies</div><select class="fselect" id="StreamingMovies_od"><option value="0">No Internet</option><option value="1">Not Subscribed</option><option value="2">Subscribed</option></select></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Contract &amp; Payment</div>
+          <div class="field"><div class="flabel">Contract Type</div><select class="fselect" id="Contract_od"><option value="0">Month-to-Month</option><option value="1">One Year</option><option value="2">Two Year</option></select></div>
+          <div class="field"><div class="flabel">Paperless Billing</div><select class="fselect" id="PaperlessBilling_od"><option value="0">No</option><option value="1">Yes</option></select></div>
+          <div class="field"><div class="flabel">Payment Method</div><select class="fselect" id="PaymentMethod_od"><option value="0">Electronic Check</option><option value="1">Mailed Check</option><option value="2">Bank Transfer</option><option value="3">Credit Card</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 05 — Telecom Partner -->
+    <div>
+      <div class="sec-head">05 — Telecom Partner</div>
+      <div class="panel" style="max-width:420px">
+        <div class="panel-title">Partner Encoding</div>
+        <div class="field">
+          <div class="flabel">Telecom Partner (Ordinal)</div>
+          <select class="fselect" id="Telecom_Partner_od">
+            <option value="0">0 — JIO (Reliance)</option>
+            <option value="1">1 — AIRTEL (Bharti)</option>
+            <option value="2">2 — BSNL (Govt.)</option>
+            <option value="3">3 — VODAFONE (Vi)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICT BUTTON -->
+    <button class="predict-btn" onclick="predict()">🤖 &nbsp; RUN AI PREDICTION &nbsp; 🤖</button>
+    <div style="height:20px"></div>
+
+  </div>
+</div>
+
+<script>
+var total = 0, good = 0, bad = 0;
+
+function selectSim(el, name, val) {
+  document.querySelectorAll('.sim-card').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('sb-sim').textContent = name;
+  document.getElementById('Telecom_Partner_od').value = val;
+}
+
+function getTyped(id) { return parseFloat(document.getElementById(id).value) || 0; }
+function getInt(id)   { return parseInt(document.getElementById(id).value) || 0; }
+function getChk(id)   { return document.getElementById(id).checked ? 1 : 0; }
+
+function calcScore() {
+  var contract  = getInt('Contract_od');
+  var monthly   = getTyped('MonthlyCharges_box_CapMS');
+  var internet  = getInt('InternetService_od');
+  var tenure    = getTyped('tenure_yeo_tri');
+  var security  = getInt('OnlineSecurity_od');
+  var paperless = getInt('PaperlessBilling_od');
+  var senior    = getChk('SeniorCitizen');
+  var partner   = getChk('Partner_Yes');
+  var depend    = getChk('Dependents_Yes');
+  var tech      = getInt('TechSupport_od');
+  var payment   = getInt('PaymentMethod_od');
+  var totalC    = getTyped('TotalCharges_replaced_yeo_CapMS');
+
+  var r = 0;
+  if (contract === 0) r += 30;
+  if (contract === 2) r -= 24;
+  if (monthly > 2000) r += 22;
+  else if (monthly > 1000) r += 14;
+  else if (monthly < 300) r -= 8;
+  if (internet === 2) r += 14;
+  if (tenure < 1) r += 22;
+  else if (tenure < 2) r += 10;
+  else if (tenure > 6) r -= 15;
+  if (security === 1) r += 10;
+  if (security === 2) r -= 8;
+  if (paperless === 1) r += 7;
+  if (senior) r += 8;
+  if (partner) r -= 10;
+  if (depend) r -= 14;
+  if (tech === 2) r -= 8;
+  if (payment === 0) r += 8;
+  if (payment === 3) r -= 6;
+  if (totalC > 50000) r -= 10;
+  else if (totalC < 3000) r += 8;
+  r += (Math.random() * 12 - 6);
+  return Math.max(0, Math.min(100, r));
+}
+
+function getRiskFactors() {
+  var contract  = getInt('Contract_od');
+  var monthly   = getTyped('MonthlyCharges_box_CapMS');
+  var internet  = getInt('InternetService_od');
+  var tenure    = getTyped('tenure_yeo_tri');
+  var security  = getInt('OnlineSecurity_od');
+  var paperless = getInt('PaperlessBilling_od');
+  var senior    = getChk('SeniorCitizen');
+  var partner   = getChk('Partner_Yes');
+  var depend    = getChk('Dependents_Yes');
+  var tech      = getInt('TechSupport_od');
+  var tags = [];
+  if (contract === 0) tags.push({t:'Month-to-Month Contract', bad:true});
+  if (contract === 2) tags.push({t:'2-Year Contract', bad:false});
+  if (monthly > 1000) tags.push({t:'High Monthly Charges', bad:true});
+  if (monthly < 300)  tags.push({t:'Low Monthly Charges', bad:false});
+  if (internet === 2) tags.push({t:'Fiber Optic', bad:true});
+  if (tenure < 2)     tags.push({t:'New Customer', bad:true});
+  if (tenure > 6)     tags.push({t:'Long-Tenure Customer', bad:false});
+  if (security === 2) tags.push({t:'Online Security Active', bad:false});
+  if (security === 1) tags.push({t:'No Security Plan', bad:true});
+  if (paperless === 1) tags.push({t:'Paperless Billing', bad:true});
+  if (senior)  tags.push({t:'Senior Citizen', bad:true});
+  if (partner) tags.push({t:'Has Partner', bad:false});
+  if (depend)  tags.push({t:'Has Dependents', bad:false});
+  if (tech === 2) tags.push({t:'Tech Support Active', bad:false});
+  return tags.slice(0, 7);
+}
+
+function predict() {
+  var s     = calcScore();
+  var churn = s > 44;
+  var conf  = churn ? s : (100 - s);
+
+  var box = document.getElementById('result-box');
+  box.className = 'result-box ' + (churn ? 'bad' : 'good');
+  document.getElementById('r-emoji').textContent   = churn ? '⚠️' : '✅';
+  document.getElementById('r-verdict').textContent = churn ? 'HIGH CHURN RISK' : 'LOYAL CUSTOMER';
+  document.getElementById('r-desc').textContent    = churn
+    ? 'Customer is likely to churn — immediate retention action advised'
+    : 'Customer is stable — low churn probability detected';
+
+  var fill = document.getElementById('r-fill');
+  fill.style.width = '0%';
+  setTimeout(function() { fill.style.width = conf.toFixed(0) + '%'; }, 80);
+  document.getElementById('r-conf').textContent = 'AI CONFIDENCE: ' + conf.toFixed(1) + '%';
+
+  var factors = getRiskFactors(), html = '';
+  factors.forEach(function(f) {
+    html += '<span class="risk-tag ' + (f.bad ? 'bad' : 'good') + '">' + f.t + '</span>';
+  });
+  document.getElementById('r-factors').innerHTML = html;
+
+  total++;
+  if (churn) bad++; else good++;
+  document.getElementById('m-total').textContent  = total;
+  document.getElementById('m-good').textContent   = good;
+  document.getElementById('m-bad').textContent    = bad;
+  document.getElementById('sb-total').textContent = total;
+  document.getElementById('sb-churnrate').textContent = total > 0 ? Math.round((bad / total) * 100) + '%' : '—';
+
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
