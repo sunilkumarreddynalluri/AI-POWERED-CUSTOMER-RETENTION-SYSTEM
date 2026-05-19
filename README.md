@@ -398,7 +398,3 @@ The trained model was integrated into a Flask-based web application to provide r
 <p><b>Sunil Kumar Reddy</b></p>
 
 <hr>
-
-<h2>⭐ GITHUB</h2>
-
-<p>If you like this project, give it a ⭐ on GitHub!</p>
